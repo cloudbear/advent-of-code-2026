@@ -17,37 +17,40 @@ foreach (var validationProgram in validations.Keys)
 {
     var expected = validations[validationProgram];
     Console.WriteLine($"❓ Validating '{validationProgram}', looking for {expected}.");
-    var result = Walk(validationProgram);
-    Debug.Assert(result == expected, $"❌ '{validationProgram}' walked {result} steps.");
-    Console.WriteLine($"✅ '{validationProgram}', walked {result} steps.");
+    var result = Walker.Walk(validationProgram, track);
+    Debug.Assert(result == expected, $"❌ '{validationProgram}' walked {result} steps on track '{track}'.");
+    Console.WriteLine($"✅ '{validationProgram}' walked {result} steps on track '{track}'.");
 }
 
-var walked = Walk(program);
+var walked = Walker.Walk(program, track);
 
-Console.WriteLine($"🚂 Walked {walked} steps with program '{program}'");
+Console.WriteLine($"🚂 Walked {walked} steps on track '{track}' with program '{program}'");
 
-int Walk(string program)
+static class Walker
 {
-    char previousInstruction = 'r';
-    int walked = 0;
-    foreach (char instruction in program)
+    public static int Walk(string program, string track)
     {
-        walked += WalkOne(previousInstruction, instruction);
-        previousInstruction = instruction;
+        char previousInstruction = 'r';
+        int walked = 0;
+        foreach (char instruction in program)
+        {
+            walked += WalkOne(previousInstruction, instruction, track);
+            previousInstruction = instruction;
+        }
+        return walked;
     }
-    return walked;
-}
 
-int WalkOne(char start, char end)
-{
-    int startIndex = track.IndexOf(start);
-    int endIndex = track.IndexOf(end);
-    if (endIndex <= startIndex)
+    private static int WalkOne(char start, char end, string track)
     {
-        return track.Length - (startIndex - endIndex);
-    }
-    else
-    {
-        return endIndex - startIndex;
+        int startIndex = track.IndexOf(start);
+        int endIndex = track.IndexOf(end);
+        if (endIndex <= startIndex)
+        {
+            return track.Length - (startIndex - endIndex);
+        }
+        else
+        {
+            return endIndex - startIndex;
+        }
     }
 }
