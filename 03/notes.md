@@ -10,4 +10,4 @@ I think the better solution, that works for both parts, is to take each point as
 
 ## Log: after re-solving Part 1
 
-This works great for Part 1.
+This works great for Part 1 and is actually way quicker, which I didn't expect. The tree-walking method solved Part 1 in ~60~65ms to the square-building method's 30~35ms

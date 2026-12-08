@@ -82,9 +82,14 @@ foreach (var validationMap in validations.Keys)
     Console.WriteLine($"✅ Mapper found found {result} tree squares.");
 }
 
+var stopwatch = Stopwatch.StartNew();
+
 var squares = Map(map);
 
+stopwatch.Stop();
+
 Console.WriteLine($"🌲 Found {squares} squares in map.");
+Console.WriteLine($"⏱️ Took {stopwatch.ElapsedMilliseconds} ms.");
 
 static int Map(string[] map)
 {
