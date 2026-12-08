@@ -11,3 +11,15 @@ I think the better solution, that works for both parts, is to take each point as
 ## Log: after re-solving Part 1
 
 This works great for Part 1 and is actually way quicker, which I didn't expect. The tree-walking method solved Part 1 in ~60~65ms to the square-building method's 30~35ms
+
+## Log: after solving Part 2
+
+Perfect. In terms of functional code, the extension to meet Part 2 was a one-character change:
+
+```diff
+-        var topEdges = trees.Where(otherTree => otherTree.Y == tree.Y && otherTree.X > tree.X)
++        var topEdges = trees.Where(otherTree => otherTree.Y >= tree.Y && otherTree.X > tree.X)
+             .Select(otherTree => new Edge(tree, otherTree));
+```
+
+Since the two sets of validations provided by the task don't work together (there are rotated squares in the Part 1 validations), I produced the extension change in a separate file `app2.cs`.
