@@ -108,7 +108,7 @@ static int Map(string[] map)
            if (cell == '#') return new Point(x++, y);
            else x++;
            return null;
-        }).Where(point => point is not null).ToList();
+        }).Where(point => point is not null).ToList() as List<Point>;
         y++;
         return rowTrees;
     }).ToList();
