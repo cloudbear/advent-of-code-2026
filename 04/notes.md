@@ -189,3 +189,9 @@ For `ab?d??cd`:
         3. No more characters to compare
     5. Only asked to check `4`, return `true`
 5. We got `true`, so it folds into `4`
+
+## Part 2: Big Barcode
+
+Very simple. The solution for Part 1 already works for this, so the only code changes are around how the barcode is prepared. Instead of looping through the barcodes adding the result for each, the barcodes are joined into a single string.
+
+The new method doesn't produce the same result for the old validations, so this needs to be its own implementation and is done in `app2.cs`.
