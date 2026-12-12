@@ -106,3 +106,9 @@ In this case, we don't know the node values; we produce them using the buttons. 
 Each button operation was defined as a delegate `ButtonOperation Function(button values) => current value => operation to be performed`. Then every button as text was exchanged for its delegate with its parameters already provided.
 
 This pattern: `Function(arg) => arg2 => operation(arg, arg2)` is a *curried function*. This is a function that accrues its parameters over subsequent calls. The first time it is called it is given `arg` and the second time it is given `arg2`. This allows us to examine a button like `[*2]` and replace it with a function `Multiply(buttonValue) => current => current * buttonValue` that has already been given `2` as its `buttonValue` argument. Then the next time we call it we give it the value of the node (e.g. `4`) as its `current` argument and it performs its operation: `2 * 4`.
+
+### Extending to Part Two
+
+Part two requires us to extend this to support any number of button presses but make any operation, that would produce a number greater than four digits, a no-op.
+
+This is easy: we just skip adding the node to the list if its value is over `9999`. We also need our depth loop's condition to also check whether the frontier set is empty, otherwise it will spend several seconds iterating up to `MAX_INT` and doing nothing, having found everything in around 25ms.

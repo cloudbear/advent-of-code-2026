@@ -28,6 +28,21 @@ foreach (var validation in validations)
     Console.WriteLine($"✅ Button evaluation found {result} sum of reachable numbers.");
 }
 
+Dictionary<string, int> validationsUnlimitedDepth = new()
+{
+    { "[9] [*9] [/2] [1->9] [oct] [bksp]", 35332647 },
+};
+
+foreach (var validation in validationsUnlimitedDepth)
+{
+    var validationButtons = validation.Key;
+    var expected = validation.Value;
+    Console.WriteLine($"❓ Validating: ( {validationButtons} ) looking for {expected} sum of reachable numbers with unlimited presses.");
+    var result = FindSumOfButtons(validationButtons, int.MaxValue);
+    Debug.Assert(result == expected, $"❌ Button evaluation found {result} sum of reachable numbers instead of {expected}.");
+    Console.WriteLine($"✅ Button evaluation found {result} sum of reachable numbers.");
+}
+
 var buttons = await File.ReadAllTextAsync("buttons.txt");
 buttons = buttons.Trim();
 
@@ -40,12 +55,21 @@ stopwatch.Stop();
 Console.WriteLine($"🟰 Found {total} sum of reachable numbers from {buttons}.");
 Console.WriteLine($"⏱️ Took {stopwatch.ElapsedMilliseconds} ms.");
 
+stopwatch = Stopwatch.StartNew();
+
+total = FindSumOfButtons(buttons, int.MaxValue);
+
+stopwatch.Stop();
+
+Console.WriteLine($"🟰 Found {total} sum of reachable numbers from {buttons} with unlimited presses.");
+Console.WriteLine($"⏱️ Took {stopwatch.ElapsedMilliseconds} ms.");
+
 static int FindSumOfButtons(string buttons, int depth = 3)
 {
     var operations = buttons.Trim().Split(' ').Select(GetDelegate);
     HashSet<int> found = [0];
     HashSet<int> frontier = [0];
-    for (int i = 0; i < depth; i++)
+    for (int i = 0; i < depth && frontier.Count != 0; i++)
     {
         HashSet<int> next = [];
         foreach (var node in frontier)
@@ -53,6 +77,8 @@ static int FindSumOfButtons(string buttons, int depth = 3)
             foreach (var operation in operations)
             {
                 var result = operation(node);
+                // the microwave buttons don't do anything if the result is larger than the four-digit display
+                if (result > 9999) continue;
                 if (found.Add(result)) next.Add(result);
             }
         }
